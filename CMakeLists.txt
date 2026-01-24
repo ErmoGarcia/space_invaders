@@ -18,7 +18,7 @@ add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
 add_subdirectory(vendored/SDL_image EXCLUDE_FROM_ALL)
 
 # Create your game executable target as usual
-add_executable(app src/main.cpp src/sprites.cpp)
+add_executable(app src/main.cpp)
 
 # Include header files
 target_include_directories(app PRIVATE src)
