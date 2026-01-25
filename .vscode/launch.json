@@ -5,7 +5,7 @@
 			"type": "codelldb",
 			"request": "launch",
 			"name": "C++",
-			"program": "./build/app",
+			"program": "./build/Debug/app",
 			"args": []
 		}
 	]
