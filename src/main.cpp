@@ -2,6 +2,8 @@
 #include "SDL3/SDL_events.h"
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_log.h"
+#include "SDL3/SDL_oldnames.h"
+#include "SDL3/SDL_scancode.h"
 #include "canvas.h"
 #define SDL_MAIN_USE_CALLBACKS 1  /* use the callbacks instead of main() */
 #include <SDL3/SDL.h>
@@ -11,7 +13,6 @@
 using namespace std;
 
 static const float PADDING = 5;
-
 
 static Game game = Game();
 static Canvas canvas = Canvas();
@@ -36,14 +37,21 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
     {
         return SDL_APP_SUCCESS;  /* end the program, reporting success to the OS. */
     }
+    if (event->type == SDL_EVENT_KEY_DOWN)
+    {
+        if (event->key.scancode == SDL_SCANCODE_SPACE)
+        {
+            game.process_action(ACTION_SHOOT);
+        }
+    }
     return SDL_APP_CONTINUE;  /* carry on with the program! */
 }
 
 /* This function runs once per frame, and is the heart of the program. */
 SDL_AppResult SDL_AppIterate(void *appstate)
 {
+    game.move();
     game.render(&canvas);
-
     return SDL_APP_CONTINUE;
 }
 
