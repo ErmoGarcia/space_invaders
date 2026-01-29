@@ -1,0 +1,49 @@
+#include "game.h"
+#include "SDL3/SDL_timer.h"
+
+void Game::createInvaders() {
+  Invader *invader;
+  float gap = 5;
+  int row = 0;
+  for (int col = 0; col < 11; col++) {
+    row = 0;
+    invader = new Squid(padding + (12 + gap) * col, padding + (8 + gap) * row);
+    invaders.push_back(invader);
+    row++;
+    invader = new Squid(padding + (12 + gap) * col, padding + (8 + gap) * row);
+    invader->toggleSprite();
+    invaders.push_back(invader);
+    row++;
+    invader = new Crab(padding + (12 + gap) * col, padding + (8 + gap) * row);
+    invaders.push_back(invader);
+    row++;
+    invader = new Crab(padding + (12 + gap) * col, padding + (8 + gap) * row);
+    invader->toggleSprite();
+    invaders.push_back(invader);
+    row++;
+    invader =
+        new Octopus(padding + (12 + gap) * col, padding + (8 + gap) * row);
+    invaders.push_back(invader);
+  }
+}
+void Game::createShip() { ship = new Ship(200.0f / 2 - 6.5f, 150 - 16 - 5); }
+void Game::render(Canvas *canvas) {
+  SDL_SetRenderDrawColorFloat(canvas->get_renderer(), 0, 0, 0,
+                              SDL_ALPHA_OPAQUE_FLOAT);
+  SDL_RenderClear(canvas->get_renderer());
+
+  bool transition = false;
+  int current_time = SDL_GetTicks();
+  if (current_time > last_transition + transition_speed) {
+    last_transition = current_time;
+    transition = true;
+  }
+  for (int i = 0; i < invaders.size(); i++) {
+    if (transition) {
+      invaders.at(i)->toggleSprite();
+    }
+    invaders.at(i)->render(canvas);
+  }
+  ship->render(canvas);
+  SDL_RenderPresent(canvas->get_renderer());
+}
