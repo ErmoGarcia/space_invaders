@@ -11,6 +11,7 @@ public:
     Entity(float x, float y, float w, float h);
     virtual void render(Canvas *canvas);
     bool is_out();
+    SDL_FRect get_position();
 protected:
     SDL_FRect position;
 };
@@ -75,7 +76,7 @@ public:
     void render(Canvas *canvas) override;
 private:
     int last_moved = SDL_GetTicks();
-    float speed = .1;
+    float speed = .05;
 
     int last_shot = -500;
     float cadnece = 500;

@@ -1,6 +1,7 @@
 #include "entities.h"
 #include "SDL3/SDL_render.h"
 #include "SDL3/SDL_scancode.h"
+#include "canvas.h"
 #include <vector>
 
 Entity::Entity(float x, float y, float w, float h)
@@ -13,7 +14,11 @@ Entity::Entity(float x, float y, float w, float h)
 void Entity::render(Canvas *canvas){};
 bool Entity::is_out()
 {
-    return position.x < 0 || position.x > 200 || position.y < 0 || position.y > 150;
+    return position.x < 0 || position.x > SCREEN_W || position.y < 0 || position.y > SCREEN_H;
+}
+SDL_FRect Entity::get_position()
+{
+    return position;
 }
 
 Bullet::Bullet(float x, float y, float w, float h, float dx, float dy): Entity(x, y, w, h)
@@ -85,6 +90,15 @@ void Ship::move()
     } 
     if (key_states[SDL_SCANCODE_A] || key_states[SDL_SCANCODE_LEFT]) {
         direction += -1;
+    }
+
+    if (direction > 0 && position.x + position.w >= SCREEN_W - PADDING)
+    {
+        return;
+    }
+    if (direction < 0 && position.x <= PADDING)
+    {
+        return;
     }
 
     int time = SDL_GetTicks();

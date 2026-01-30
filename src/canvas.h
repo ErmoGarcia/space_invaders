@@ -5,6 +5,10 @@
 #include "SDL3/SDL_video.h"
 #include "sprites.h"
 
+const float SCREEN_W = 200;
+const float SCREEN_H = 150;
+const float PADDING = 5;
+
 class Canvas
 {
 public:
@@ -21,8 +25,6 @@ private:
 	Sprite *sprite;
 
 	const char *sprite_filename = "sprite.png";
-	const float screen_w = 200;
-	const float screen_h = 150;
 };
 
 #endif // CANVAS_H

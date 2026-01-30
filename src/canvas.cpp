@@ -9,7 +9,7 @@ Canvas::Canvas()
 		SDL_Log("Couldn't create window/renderer: %s", SDL_GetError());
 		return;
 	}
-	SDL_SetRenderLogicalPresentation(renderer, screen_w, screen_h, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+	SDL_SetRenderLogicalPresentation(renderer, SCREEN_W, SCREEN_H, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
 	// Create texture from sprites
 	texture = IMG_LoadTexture(renderer, sprite_filename);

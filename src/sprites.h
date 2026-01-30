@@ -14,6 +14,7 @@ public:
     SDL_FRect getCrabSprite(bool alt = false);
     SDL_FRect getOctopusSprite(bool alt = false);
     SDL_FRect getShipSprite();
+    SDL_FRect getExplosion(int frame);
 private:
     float scale = 8;
     vector<SDL_FRect> sprites;

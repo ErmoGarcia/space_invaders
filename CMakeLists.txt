@@ -23,6 +23,7 @@ src/canvas.cpp
 src/game.cpp
 src/entities.cpp
 src/sprites.cpp
+src/animations.cpp
 )
 
 # Include header files
